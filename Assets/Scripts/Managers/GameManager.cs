@@ -1,45 +1,30 @@
 using System;
 using UnityEngine;
-public enum GameState
-{
-    Playing,
-    Paused,
-    Cutscene
-}
-public class GameManager : MonoBehaviour
-{
+namespace Stay_Home{
+public enum GameState { Cinematic, Gameplay, Puzzle, Dialogue, Paused }
 
-
-    public static GameManager Instance;
-
-    public GameState currentState;
-    public event Action<GameState, GameState> OnStateChanged; // (new, old)
-    private void Awake()
+    [DefaultExecutionOrder(-100)]   // runs before everything else
+    public class GameManager : MonoBehaviour
     {
-        if(Instance != null && Instance != this)
+        public static GameManager Instance { get; private set; }
+        public GameState State { get; private set; } = GameState.Cinematic;
+        public event Action<GameState, GameState> StateChanged;   // (new, old)
+
+        void Awake()
         {
-            Destroy(gameObject);
-        }
-        
+            if (Instance != null && Instance != this) { Destroy(gameObject); return; }
             Instance = this;
-        
+        }
+        private void Start()
+        {
+            State = GameState.Gameplay;
+        }
+        public void SetState(GameState next)
+        {
+            if (State == next) return;
+            var prev = State; State = next;
+            Time.timeScale = next == GameState.Paused ? 0f : 1f;
+            StateChanged?.Invoke(next, prev);
+        }
     }
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        SetState(GameState.Playing);
-    }
-
-    public void SetState(GameState newState)
-    {
-        if (currentState == newState) return;
-        var old = currentState;
-        currentState = newState;
-        OnStateChanged?.Invoke(currentState, old);
-    }
-    public void Pause() => SetState(GameState.Paused);
-    public void Resume() => SetState(GameState.Playing);
-    public void PlayCutscene() => SetState(GameState.Cutscene);
-    public void EndCutscene() => SetState(GameState.Playing);
 }
