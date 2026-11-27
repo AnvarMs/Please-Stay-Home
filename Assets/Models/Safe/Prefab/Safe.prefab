@@ -443,7 +443,7 @@ GameObject:
   - component: {fileID: 7678926597415196701}
   - component: {fileID: 3194920982859471586}
   m_Layer: 0
-  m_Name: Box
+  m_Name: Safe
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -38,5 +38,10 @@ namespace Stay_Home
             { ik.weight = 1f - Mathf.SmoothStep(0f, 1f, t); yield return null; }
             ik.weight = 0f;
         }
+
+       public void ReleaseHand()
+        {
+            StartCoroutine(Release());
+        }
     }
     }

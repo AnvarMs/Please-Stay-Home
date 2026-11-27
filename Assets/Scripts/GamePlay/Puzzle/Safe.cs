@@ -1,7 +1,7 @@
 using UnityEngine;
 using System.Collections;
 namespace Stay_Home {
-    public class Cabinet : MonoBehaviour
+    public class Safe : MonoBehaviour
     {
         [SerializeField] ControlPanelPuzzle puzzle; [SerializeField] CameraRig rig;
         [SerializeField] Transform cabinetView; [SerializeField] Animator anim;
