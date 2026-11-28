@@ -528,7 +528,7 @@ MonoBehaviour:
     m_Value: 1.25
   intensity:
     m_OverrideState: 1
-    m_Value: 0.24
+    m_Value: 1
   scatter:
     m_OverrideState: 1
     m_Value: 0.55

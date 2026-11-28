@@ -5,7 +5,7 @@ namespace Stay_Home {
     {
         [SerializeField] ControlPanelPuzzle puzzle; [SerializeField] CameraRig rig;
         [SerializeField] Transform cabinetView; [SerializeField] Animator anim;
-        [SerializeField] KeyPickup key; [SerializeField] float openTime = 1.5f;
+        [SerializeField] KeyPickup key; [SerializeField] float openTime = 2.5f;
 
         void OnEnable() => puzzle.Solved += OnSolved;
         void OnDisable() => puzzle.Solved -= OnSolved;

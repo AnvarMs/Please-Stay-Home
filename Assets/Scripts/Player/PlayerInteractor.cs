@@ -42,7 +42,11 @@ namespace Stay_Home
                 promptUI.Show(current.Prompt);
 
                 if (inputs.Player.Interact.WasPressedThisFrame())
+                {
                     current.Interact(this);
+                    promptUI.Hide();
+                    current = null;
+                }
             }
             else
             {

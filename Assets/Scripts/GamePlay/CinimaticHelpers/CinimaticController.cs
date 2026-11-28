@@ -1,14 +1,15 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Playables;
 using UnityEngine.Timeline;
 namespace Stay_Home
 {
     public class CinimaticController : MonoBehaviour
     {
         public static CinimaticController Instance;
+        private PlayableDirector director;
        public GameObject timelineAsset;
 
-        float duration = 0f;
 
         private void Awake()
         {
@@ -24,23 +25,28 @@ namespace Stay_Home
             timelineAsset.SetActive(false);
             timelineAsset = newPlayeble;
             timelineAsset.SetActive(true);
-            StartCoroutine(StartCinimatic());
+            director = timelineAsset.GetComponent<PlayableDirector>();
+            StartCoroutine(StartCinematic());
         }
-       
 
-        IEnumerator StartCinimatic()
+
+        
+
+      public  IEnumerator StartCinematic()
         {
             GameManager.Instance.SetState(GameState.Cinematic);
 
-            timelineAsset.SetActive(true);
-            duration = (float)timelineAsset.GetComponent<TimelineAsset>().duration;
+            director.gameObject.SetActive(true);
 
-            yield return new WaitForSeconds(duration);
+            director.Play();
+
+            double duration = director.duration;
+
+            yield return new WaitForSeconds((float)duration);
 
             GameManager.Instance.SetState(GameState.Gameplay);
-            
-            timelineAsset.SetActive(false);
 
+            director.gameObject.SetActive(false);
         }
 
     }

@@ -1,12 +1,14 @@
 using UnityEngine;
 using System.Collections;
+using UnityEngine.Playables;
 namespace Stay_Home
 {
     public class Door : MonoBehaviour, IInteractable
     {
         public enum DoorState { Locked, Unlocking, Closed, Opening, Open, Closing }
         [SerializeField] string requiredKey = "DoorKey";
-        [SerializeField] Animator doorAnim, lockAnim;
+        [SerializeField] Animator doorAnim;
+        [SerializeField] GameObject doorUnlockCinimatic;
         [SerializeField] HandReach hand; [SerializeField] Transform handle;
         [SerializeField] float unlockTime = 1.2f, swingTime = 1f;
 
@@ -23,9 +25,11 @@ namespace Stay_Home
         IEnumerator Unlock()
         {
             State = DoorState.Unlocking;
-            lockAnim.SetTrigger("Unlock");            // key goes in and turns, no hand
+            CinimaticController.Instance.PlayNewTimeline(doorUnlockCinimatic);
             yield return new WaitForSeconds(unlockTime);
-            State = DoorState.Closed;
+            State = DoorState.Open;
+            
+
         }
 
         IEnumerator Swing(bool open)

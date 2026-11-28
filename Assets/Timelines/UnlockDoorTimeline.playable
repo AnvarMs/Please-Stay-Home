@@ -172,7 +172,7 @@ MonoBehaviour:
     m_Start: 0
     m_ClipIn: 0
     m_Asset: {fileID: 7914020209926721733}
-    m_Duration: 5.170145731543501
+    m_Duration: 5
     m_TimeScale: 1
     m_ParentTrack: {fileID: -6607437714808436045}
     m_EaseInDuration: 0
@@ -337,7 +337,7 @@ MonoBehaviour:
     m_Start: 0
     m_ClipIn: 0
     m_Asset: {fileID: 2695665275694481179}
-    m_Duration: 5.170145731543501
+    m_Duration: 5
     m_TimeScale: 1
     m_ParentTrack: {fileID: 1182658422015752191}
     m_EaseInDuration: 0
